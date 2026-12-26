@@ -1,5 +1,49 @@
 # Flic Buttons over BLE (`flic_button`)
 
+> [!WARNING]
+> **Deprecated, no longer maintained.** Home Assistant has a built-in
+> [Flic Button integration](https://www.home-assistant.io/integrations/flic_button/)
+> with the same domain since **2026.11.0**. Use it instead. This repository is
+> archived; issues and pull requests are closed.
+>
+> **Remove this custom integration to switch.** A custom integration overrides the
+> built-in one with the same domain. As long as it is installed, you do not get
+> the built-in features, such as the number entities for the Flic Twist.
+>
+> ### What the built-in integration covers (checked on 2026-12-27)
+>
+> - Press events for Flic 2, Flic Duo and Flic Twist, including swipes, rotation
+>   and the Twist modes: yes, since 2026.11.0.
+> - Battery level (Flic 2) and battery voltage: merged on 2026-12-26
+>   ([home-assistant/core#190484](https://github.com/home-assistant/core/pull/190484)),
+>   but **not yet released** as of 2026.12.3. The voltage sensor is disabled by
+>   default there, and both sensors are unavailable while a button is disconnected.
+> - **Signal strength sensor: not available.**
+> - The `up` and `down` event types are reported by the built-in integration;
+>   this integration hides them.
+> - The pairing dialog is simpler, and the reconnect handling of this integration
+>   (wake-up polling, advertising parameters, connection diagnostics) is not part
+>   of the built-in one.
+>
+> ### Migration
+>
+> Your buttons stay paired: the built-in integration uses the same configuration
+> entries and the same entity IDs.
+>
+> 1. Create a backup.
+> 2. Remove **Flic Buttons** in HACS (or delete `custom_components/flic_button`).
+>    **Do not delete the Flic entries** under *Settings → Devices & services*,
+>    because that removes the pairing.
+> 3. Restart Home Assistant. The built-in integration takes over the entries.
+> 4. Check your automations: triggers that react to every state change of an
+>    event entity now also fire for `up` and `down`.
+>
+> If you rely on the battery sensors, wait for the Home Assistant release that
+> contains them before you switch. The signal strength entities remain as
+> entities that are no longer provided and can be deleted.
+>
+> [Deutsche Fassung](#deutsch)
+
 [![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=michis0806&repository=ha_flic_buttons&category=integration)
 [![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=flic_button)
 
@@ -23,10 +67,7 @@ layer (ECDH key exchange authenticated with Ed25519 signatures); the pairing ID 
 key are stored in the config entry, so the button reconnects on its own after a
 restart.
 
-This README describes `main`; published releases may not contain every change yet.
-If a future HA release includes `flic_button`, check its migration instructions
-before removing this custom integration. A custom component overrides the same
-core domain; automatic migration of all local features is not guaranteed.
+The rest of this README describes the last version, 1.1.2, and is kept for reference.
 
 ## What you get
 
@@ -274,6 +315,51 @@ fixes and additions. Use at your own risk.
 ---
 
 ## Deutsch
+
+> [!WARNING]
+> **Abgekündigt, wird nicht mehr gepflegt.** Home Assistant enthält seit
+> **2026.11.0** eine eigene
+> [Flic-Button-Integration](https://www.home-assistant.io/integrations/flic_button/)
+> mit derselben Domain. Bitte diese verwenden. Dieses Repository ist archiviert.
+>
+> **Zum Umstieg diese Integration entfernen.** Eine Custom Integration überdeckt
+> die eingebaute mit derselben Domain. Solange sie installiert ist, fehlen die
+> Funktionen der eingebauten Integration, zum Beispiel die Zahlenwerte für den
+> Flic Twist.
+>
+> **Was die eingebaute Integration abdeckt (Stand 27.12.2026)**
+>
+> - Tastenereignisse für Flic 2, Flic Duo und Flic Twist einschließlich
+>   Wischgesten, Drehung und Twist-Modi: ja, seit 2026.11.0.
+> - Batteriestand (Flic 2) und Batteriespannung: am 26.12.2026 gemergt
+>   ([home-assistant/core#190484](https://github.com/home-assistant/core/pull/190484)),
+>   aber mit 2026.12.3 **noch nicht veröffentlicht**. Der Spannungssensor ist dort
+>   standardmäßig deaktiviert, und beide Sensoren sind bei getrenntem Button
+>   nicht verfügbar.
+> - **Sensor für die Signalstärke: nicht vorhanden.**
+> - Die Ereignistypen `up` und `down` meldet die eingebaute Integration; diese
+>   Integration blendet sie aus.
+> - Der Kopplungsdialog ist einfacher, und die Wiederverbindungslogik dieser
+>   Integration (Aufwach-Abfrage, Werbeparameter, Verbindungsdiagnose) gibt es
+>   dort nicht.
+>
+> **Umstieg**
+>
+> Die Buttons bleiben gekoppelt: Die eingebaute Integration nutzt dieselben
+> Konfigurationseinträge und dieselben Entitäts-IDs.
+>
+> 1. Backup anlegen.
+> 2. **Flic Buttons** in HACS entfernen (oder `custom_components/flic_button`
+>    löschen). Die Flic-Einträge unter *Einstellungen → Geräte & Dienste*
+>    **nicht löschen**, sonst geht die Kopplung verloren.
+> 3. Home Assistant neu starten. Die eingebaute Integration übernimmt die Einträge.
+> 4. Automationen prüfen: Auslöser, die auf jede Zustandsänderung einer
+>    Ereignis-Entität reagieren, lösen jetzt auch bei `up` und `down` aus.
+>
+> Wer die Batteriesensoren braucht, wartet mit dem Umstieg auf das
+> Home-Assistant-Release, das sie enthält. Die Entitäten für die Signalstärke
+> bleiben als nicht mehr bereitgestellte Entitäten zurück und können gelöscht
+> werden.
 
 Home-Assistant-Integration, die **Flic 2, Flic Duo und Flic Twist direkt per
 Bluetooth LE** anbindet — ohne Flic Hub, ohne `flicd`, ohne Cloud.
