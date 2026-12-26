@@ -67,7 +67,7 @@ layer (ECDH key exchange authenticated with Ed25519 signatures); the pairing ID 
 key are stored in the config entry, so the button reconnects on its own after a
 restart.
 
-The rest of this README describes the last version, 1.1.2, and is kept for reference.
+The rest of this README describes the last functional version, 1.1.2, and is kept for reference.
 
 ## What you get
 

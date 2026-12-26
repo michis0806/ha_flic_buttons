@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-27
+
+Final release. This integration is deprecated and no longer maintained. No
+functional changes compared with 1.1.2.
+
+### Deprecated
+
+- Use the Flic Button integration that is built into Home Assistant since
+  2026.11.0. Remove this custom integration to switch: as long as it is
+  installed, it overrides the built-in one. Your buttons stay paired if you keep
+  the Flic entries under Settings → Devices & services.
+- Not in the built-in integration as of 2026.12.3: the battery sensors (merged
+  in home-assistant/core#190484, not yet released) and the signal strength
+  sensor. The built-in integration also reports the `up` and `down` event types.
+- See the migration steps in the
+  [README](https://github.com/michis0806/ha_flic_buttons#readme).
+
 ## [1.1.2] - 2026-11-05
 
 ### Fixed
